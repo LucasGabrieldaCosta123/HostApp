@@ -1,6 +1,9 @@
 {
-    "version": "1.0.0",
-    "files": {
-        "tela.py": "6c945cf816ae81142ed5f65d56702ad2cc191b7352d7321e65fe9674b6f5e0e5"
+  "version": "1.0.1",
+  "files": [
+    {
+      "path": "tela.py",
+      "sha256": "9c75c7cc544faed91fd7343b197a35e766a34144f54e6d16daa32d02b0697574"
     }
+  ]
 }
