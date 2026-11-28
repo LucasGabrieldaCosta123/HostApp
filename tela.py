@@ -203,3 +203,101 @@ if verificar_atualizacoes():
     print("[HostApp] Atualização instalada!")
 
     reiniciar_aplicativo()
+
+
+# ==========================================
+# HOSTAPP - INTERFACE
+# ==========================================
+
+import tkinter as tk
+
+
+def montar_tela(container: tk.Frame) -> None:
+
+    container.configure(bg="#121212")
+
+    # Cartão principal
+    card = tk.Frame(
+        container,
+        bg="#1c1c1c",
+        padx=20,
+        pady=20
+    )
+
+    card.pack(
+        fill="both",
+        expand=True,
+        padx=16,
+        pady=16
+    )
+
+    # Título
+    titulo = tk.Label(
+        card,
+        text="Interface vinda de tela.py",
+        bg="#1c1c1c",
+        fg="#f5f5f5",
+        font=("Segoe UI", 14, "bold")
+    )
+
+    titulo.pack(anchor="w")
+
+    # Campo de entrada
+    entrada = tk.Entry(
+        card,
+        bg="#121212",
+        fg="#ededed",
+        insertbackground="#ededed",
+        relief="flat",
+        font=("Segoe UI", 11)
+    )
+
+    entrada.pack(
+        fill="x",
+        pady=(14, 10),
+        ipady=6
+    )
+
+    # Resultado
+    resultado = tk.Label(
+        card,
+        text="",
+        bg="#1c1c1c",
+        fg="#9e9e9e",
+        font=("Segoe UI", 10)
+    )
+
+    resultado.pack(
+        anchor="w",
+        pady=(8, 0)
+    )
+
+    # Ação do botão
+    def acao_clique():
+
+        texto = entrada.get().strip()
+
+        resultado.config(
+            text=(
+                f"Você digitou: {texto}"
+                if texto
+                else "Digite algo acima."
+            )
+        )
+
+    # Botão
+    botao = tk.Button(
+        card,
+        text="Executar ação",
+        command=acao_clique,
+        bg="#2a2a2a",
+        fg="#ffffff",
+        activebackground="#383838",
+        activeforeground="#ffffff",
+        relief="flat",
+        padx=14,
+        pady=6,
+        cursor="hand2"
+    )
+
+    botao.pack(anchor="w")
